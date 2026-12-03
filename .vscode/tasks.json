@@ -1,0 +1,37 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "CMake: configure (debug)",
+      "type": "shell",
+      "command": "cmake --preset debug",
+      "problemMatcher": []
+    },
+    {
+      "label": "CMake: build (debug)",
+      "type": "shell",
+      "command": "cmake --preset debug && cmake --build --preset debug",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "CMake: build (debug-asan)",
+      "type": "shell",
+      "command": "cmake --preset debug-asan && cmake --build --preset debug-asan",
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "CMake: build (release)",
+      "type": "shell",
+      "command": "cmake --preset release && cmake --build --preset release",
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "CTest: run (debug)",
+      "type": "shell",
+      "command": "ctest --preset debug",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    }
+  ]
+}
